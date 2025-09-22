@@ -19,9 +19,9 @@ StudentID, Age, gender, Ethnicity, parentalsupport, Studytime, Absences, tutorin
 
 - Methodology
 
--- Data Preprocessing
+Data Preprocessing
 
--- Data Visualization to fine trends and patterns in the dataset, plotted a correlation matrix to show
+Data Visualization to fine trends and patterns in the dataset, plotted a correlation matrix to show
 the different relationhip in the Dataset and evaulate, the most important independen variables for the target variable
 
 - Model Training
