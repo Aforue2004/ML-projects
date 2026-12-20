@@ -1,22 +1,32 @@
-# MNIST CNN
+# CIFAR-100 CNN
 
-A convolutional neural network in PyTorch that classifies handwritten digits (0 to 9).
+A CNN in PyTorch for CIFAR-100: 100 classes of 32x32 colour images. Random guessing gets 1%.
+
+## Setup
+
+| Item | Value |
+|---|---|
+| Model | 3 blocks of 2 x (Conv 3x3, BatchNorm, ReLU), 128 channels, MaxPool. Head: Flatten, Dropout 0.3, Linear 2048 to 128 to 128 to 100 |
+| Optimizer | AdamW, learning rate 1e-3 |
+| Transforms | ToTensor and Normalize(0.5, 0.5, 0.5), no augmentation |
+| Data | Full CIFAR-100, 50,000 train and 10,000 test, batch size 64 |
+| Epochs | [fill in] |
+| Hardware | [fill in] |
 
 ## Result
 
-- Test accuracy: **98.35%** after 10 epochs (test loss 0.048)
-- Starting loss was about 2.31, which is what random guessing gives across 10 classes.
+Train accuracy about 57.4% and test accuracy about 54.6% at the last epoch I recorded. The gap between train and test is small, so the model was not badly overfitting.
 
-## Model
+## What went wrong first
 
-- Two convolutional blocks (Conv, ReLU, MaxPool), then Flatten and a Linear layer (490 inputs, 10 outputs).
-- Optimizer: [fill in from your notebook]. Learning rate: [fill in].
-- Data: MNIST, 60,000 training and 10,000 test images, batch size 64.
+An earlier version sat at chance level for many epochs: loss 4.606, accuracy 1%. That earlier model had no BatchNorm and used SGD with a very low learning rate. After adding BatchNorm and switching to AdamW it started learning. I did not isolate which change mattered, and that is a next step.
 
-## What I learned
+## Next steps
 
-[Write three or four bullets in your own words, for example: working out the Linear layer's input size by hand, why model.train() and model.eval() matter, why inference mode is used for testing.]
+- [ ] Add data augmentation (random crop and flip)
+- [ ] Add a learning rate schedule
+- [ ] Run one change at a time and record each result in a table
 
 ## Run it
 
-Install PyTorch and torchvision, then open `mnist_cnn.ipynb`. The dataset downloads automatically.
+Open `cifar100_cnn.ipynb`. The dataset downloads automatically.
