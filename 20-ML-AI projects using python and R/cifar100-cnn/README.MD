@@ -10,8 +10,8 @@ A CNN in PyTorch for CIFAR-100: 100 classes of 32x32 colour images. Random guess
 | Optimizer | AdamW, learning rate 1e-3 |
 | Transforms | ToTensor and Normalize(0.5, 0.5, 0.5), no augmentation |
 | Data | Full CIFAR-100, 50,000 train and 10,000 test, batch size 64 |
-| Epochs | [fill in] |
-| Hardware | [fill in] |
+| Epochs | 50 |
+| Hardware | prefer not to save |
 
 ## Result
 
