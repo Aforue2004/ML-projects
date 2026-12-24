@@ -52,9 +52,7 @@ The dataset is loaded using `torchvision.datasets.CIFAR100` and downloaded autom
 
 ### Sample Dataset Images
 
-**[ADD HERE: Screenshot showing sample CIFAR-100 images from your notebook]**
-
-Suggested image filename: `dataset_samples.png`
+![CIFAR-100 Dataset Samples](Images/dataset_sample.png)
 
 ## 4. Technologies and Libraries
 
@@ -137,12 +135,6 @@ The classification component consists of:
 | Dropout | 0.3 |
 | Output Classes | 100 |
 
-### Model Architecture Visualization
-
-**[ADD HERE: CNN architecture diagram, if you create one]**
-
-Suggested filename: `model_architecture.png`
-
 ## 7. Model Training Configuration
 
 The model was trained using PyTorch with the following configurations:
@@ -205,11 +197,7 @@ The training process was monitored using training loss, testing loss, training a
 
 The graph below illustrates how the model's performance changed over 100 epochs.
 
-**[ADD HERE: YOUR ACTUAL TRAINING GRAPH]**
-
-Suggested filename: `training_curves.png`
-
-![Training and Testing Loss and Accuracy](training_curves.png)
+![Training and Testing Loss and Accuracy](Images/training_performance.png)
 
 ### Training Performance Analysis
 
@@ -234,9 +222,7 @@ A correlation heatmap can be generated using the training history containing:
 - Training Accuracy.
 - Testing Accuracy.
 
-**[ADD HERE: CORRELATION HEATMAP AFTER GENERATING IT]**
-
-Suggested filename: `correlation_heatmap.png`
+![Correlation Heatmap](Images/correlation_heatmap.png)
 
 ![CNN Training Metrics Correlation Heatmap](correlation_heatmap.png)
 
@@ -257,9 +243,7 @@ The project also includes a visualization comparing input images, their actual l
 
 ### Sample Predictions
 
-**[ADD HERE: SCREENSHOT OF YOUR MODEL'S SAMPLE PREDICTIONS]**
-
-Suggested filename: `prediction_results.png`
+![Model Prediction Results](Images/Sample_prediction.png)
 
 This visualization provides a practical demonstration of how the trained CNN performs on previously unseen testing images.
 
