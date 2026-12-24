@@ -224,8 +224,6 @@ A correlation heatmap can be generated using the training history containing:
 
 ![Correlation Heatmap](Images/correlation_heatmap.png)
 
-![CNN Training Metrics Correlation Heatmap](correlation_heatmap.png)
-
 The heatmap provides a numerical representation of the relationships between the recorded metrics across training epochs.
 
 ## 11. Model Evaluation and Predictions
