@@ -11,7 +11,7 @@ A CNN in PyTorch for CIFAR-100: 100 classes of 32x32 colour images. Random guess
 | Transforms | ToTensor and Normalize(0.5, 0.5, 0.5), no augmentation |
 | Data | Full CIFAR-100, 50,000 train and 10,000 test, batch size 64 |
 | Epochs | 50 |
-| Hardware | Core i5 4th gen | Google colab (Gpu) |
+| Hardware | Core i5 4th Gen, Google colab (Gpu) |
 
 ## Result
 
