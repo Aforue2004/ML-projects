@@ -189,5 +189,3 @@ The project provides practical experience with fundamental deep learning concept
 **Joshua Aforue**
 
 Computer Science Graduate | Machine Learning & Deep Learning Enthusiast
-
-GitHub: `<your-github-profile-url>`
