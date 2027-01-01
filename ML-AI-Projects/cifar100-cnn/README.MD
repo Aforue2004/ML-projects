@@ -4,7 +4,7 @@
 ![PyTorch](https://img.shields.io/badge/Framework-PyTorch-orange?logo=pytorch)
 ![Dataset](https://img.shields.io/badge/Dataset-CIFAR--100-green)
 ![Status](https://img.shields.io/badge/Project-Model%20Trained-success)
-![Deployment](https://img.shields.io/badge/Deployment-Streamlit%20Planned-red)
+![Deployment](https://shields.io)
 
 ## 1. Project Overview
 
@@ -12,9 +12,7 @@ This project focuses on developing a Convolutional Neural Network (CNN) using Py
 
 The model is designed to recognize and classify images into 100 different object categories by learning visual features and patterns through multiple convolutional layers.
 
-The implementation covers the complete deep learning workflow, including dataset preparation, image preprocessing, data augmentation, CNN architecture development, model training, performance evaluation, and prediction visualization.
-
-A separate Python application using Streamlit is also planned to provide an interactive interface where users can upload images and obtain classification predictions from the trained model.
+The implementation covers the complete deep learning workflow, including dataset preparation, image preprocessing, data augmentation, CNN architecture development, model training, performance evaluation, prediction visualization, and an interactive Streamlit web application (`predict.py`) for real-time image inference.
 
 ## 2. Project Objectives
 
@@ -27,7 +25,7 @@ The primary objectives of this project are to:
 - Monitor training and testing loss and accuracy.
 - Analyze model performance through visualizations.
 - Save the trained model weights for future inference.
-- Develop an interactive Streamlit application for image classification.
+- Build an interactive Streamlit application for image classification.
 
 ## 3. Dataset Description
 
@@ -63,10 +61,11 @@ The following technologies and libraries are used in this project:
 | Python | Primary programming language |
 | PyTorch | Deep learning model development and training |
 | Torchvision | Dataset loading and image transformations |
+| Pillow (PIL) | Image loading and RGB conversion for inference |
 | NumPy | Numerical computations |
 | Matplotlib | Data visualization |
 | Pandas | Correlation analysis |
-| Streamlit | Planned interactive web application |
+| Streamlit | Interactive web application for image classification |
 
 ## 5. Data Preprocessing and Augmentation
 
@@ -81,14 +80,15 @@ The following transformations are applied to the training dataset:
 - Tensor Conversion: Converts images into PyTorch tensors.
 - Normalization: Normalizes image channels using the CIFAR-100 dataset mean and standard deviation.
 
-### Testing Data Transformations
+### Testing and Inference Data Transformations
 
-The testing dataset undergoes:
+The testing dataset and uploaded images in the Streamlit app undergo:
 
+- Resizing to 32 × 32 pixels (for user-uploaded images).
 - Tensor Conversion.
 - Image Normalization.
 
-Random augmentation is not applied to the testing dataset to maintain consistent evaluation.
+Random augmentation is not applied during testing or inference to maintain consistent evaluation.
 
 ## 6. CNN Model Architecture
 
@@ -253,135 +253,42 @@ The saved model weights are located at:
 
 `data/Model/model_1_weights.pth`
 
-These weights will be loaded into a separate Python application for image classification and inference.
+These weights are loaded into `predict.py` with automatic CPU/CUDA device mapping (`map_location`) for portable inference across different hardware environments.
 
-## 13. Interactive Application (Streamlit) — Planned
+## 13. Interactive Application (Streamlit)
 
-The next phase of the project involves developing a simple interactive web application using Streamlit.
+An interactive web application (`predict.py`) built with Streamlit allows users to upload custom images and receive real-time classification predictions from the trained CNN model.
 
-The application will allow users to upload images and receive classification predictions from the trained CNN model.
+### Application Features
 
-### Planned Features
+- Image upload support (`JPG`, `JPEG`, `PNG`).
+- Uploaded image preview.
+- Cached model loading (`@st.cache_resource`) with automatic CPU/GPU detection.
+- Automatic image resizing (`32 × 32`), RGB conversion, and CIFAR-100 normalization.
+- Classification across all 100 CIFAR-100 categories.
+- Top predicted class display alongside Top-5 confidence probabilities.
 
-- Image upload functionality.
-- Image preview.
-- Loading the trained CNN model.
-- Image preprocessing and normalization.
-- Classification across the 100 CIFAR-100 categories.
-- Displaying predicted class labels.
-- Simple and user-friendly interface.
+### Application Workflow
 
-### Planned Application Workflow
+1. User launches the Streamlit web interface.
+2. User uploads an image file.
+3. The application converts the image to RGB, resizes it to `32 × 32`, and normalizes the tensor.
+4. The trained `CIFAR100_model` runs forward inference in evaluation mode (`torch.no_grad()`).
+5. The top predicted class and Top-5 probability scores are displayed on screen.
 
-1. User opens the Streamlit application.
-2. User uploads an image.
-3. The application preprocesses the uploaded image.
-4. The trained CNN model processes the image.
-5. The predicted class is displayed to the user.
+### Application Screenshot
 
-### Planned Application Screenshot
-
-**[ADD HERE: STREAMLIT APPLICATION SCREENSHOT AFTER DEVELOPMENT]**
-
-Suggested filename: `streamlit_app.png`
+![Streamlit Application Screenshot](Images/streamlit_app.png)
 
 ### Running the Application
 
-Once the application has been implemented, it will be launched using:
+Launch the Streamlit application from the project root directory using:
 
 ```bash
-streamlit run app.py
+streamlit run predict.py
 ```
 
-*Note: The Streamlit application is planned and has not yet been implemented.*
-
-## 14. Installation and Setup
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/CIFAR-100-CNN.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd CIFAR-100-CNN
-```
-
-### Step 3: Install Dependencies
-
-```bash
-pip install torch torchvision numpy matplotlib pandas jupyter
-```
-
-### Step 4: Launch Jupyter Notebook
-
-```bash
-jupyter notebook
-```
-
-Open `cifar100_cnn.ipynb` and execute the notebook cells.
-
-The CIFAR-100 dataset will be downloaded automatically if it is not already available.
-
-## 15. Project Structure
-
-The expected repository structure is:
-
-```text
-CIFAR-100-CNN/
-│
-├── cifar100_cnn.ipynb
-│
-├── data/
-│   └── Model/
-│       └── model_1_weights.pth
-│
-├── app.py
-│
-├── requirements.txt
-│
-├── README.md
-│
-├── training_curves.png
-│
-├── correlation_heatmap.png
-│
-├── dataset_samples.png
-│
-├── prediction_results.png
-│
-└── streamlit_app.png       # Planned
-```
-
-*Note: Some files in this structure are optional or will be created during subsequent development.*
-
-## 16. Future Improvements
-
-Potential improvements for this project include:
-
-- Implementing a Streamlit-based image classification application.
-- Experimenting with deeper CNN architectures.
-- Exploring ResNet and other advanced architectures.
-- Implementing learning rate scheduling.
-- Applying additional data augmentation techniques.
-- Introducing early stopping to reduce overfitting.
-- Performing hyperparameter optimization.
-- Generating a confusion matrix and classification report.
-- Improving testing accuracy and model generalization.
-
-## 17. Conclusion
-
-This project demonstrates the development and evaluation of a custom Convolutional Neural Network for multi-class image classification using the CIFAR-100 dataset.
-
-The model was trained for 100 epochs and achieved a final testing accuracy of 62.60%, with a peak testing accuracy of 64.09% at epoch 90.
-
-The project provides practical experience in deep learning, computer vision, image preprocessing, CNN architecture development, model training, evaluation, and visualization using PyTorch.
-
-The planned Streamlit application will further extend the project by making the trained model accessible through an interactive interface.
-
-## 18. Author
+## 14. Author
 
 **Joshua Aforue**
 
